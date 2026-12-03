@@ -1,17 +1,20 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NETAM FILMS PRODUCTION</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffffff">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--g:#d4af37;--bg:#000;--card:#111;--t:#f2e9c9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px system-ui,sans-serif;padding:12px;max-width:640px;margin:auto}
-h1,h2,h3{font-family:Cinzel,serif;color:var(--g);margin:.4em 0}.logo{text-align:center;font-family:Cinzel,serif;font-size:26px;color:var(--g);letter-spacing:3px;padding:18px 0 4px}
-.sub{text-align:center;opacity:.7;margin-bottom:14px}.card{background:var(--card);border:1px solid #3a3213;border-radius:12px;padding:12px;margin:10px 0;animation:f .4s}@keyframes f{from{opacity:0;transform:translateY(8px)}}
-button,.btn{background:linear-gradient(#e6c85a,#b8921f);color:#000;border:0;border-radius:10px;padding:11px 14px;font-weight:700;width:100%;margin:5px 0;display:block;text-align:center;text-decoration:none;font-size:15px}
-button.s{width:auto;display:inline-block;padding:6px 10px;font-size:12px}button.o{background:none;color:var(--g);border:1px solid var(--g)}
-input,select,textarea{width:100%;padding:10px;margin:4px 0 8px;background:#1a1a1a;color:#fff;border:1px solid #444;border-radius:8px;font-size:15px}
-.sv{display:grid;grid-template-columns:1fr 1fr;gap:4px}.sv label{font-size:12px;display:flex;gap:5px;align-items:center;background:#1a1a1a;padding:5px 7px;border-radius:6px}.sv input{width:auto;margin:0;transform:scale(.85)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.grid img,.grid video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
-.msg{padding:8px;border-radius:8px;margin:6px 0}.err{background:#3a1010;color:#ff9a9a}.ok{background:#12301a;color:#9aff9a}.st{font-size:12px;border:1px solid var(--g);border-radius:20px;padding:2px 8px;color:var(--g)}
+:root{--g:#e91e8c;--bg:#fff;--card:#fff;--t:#2a2a33;--b:#2563eb}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:15px system-ui,sans-serif;padding:12px;max-width:640px;margin:auto}
+h1,h2,h3{font-family:Cinzel,serif;color:#1f1f2e;margin:.4em 0}.logo{text-align:center;font-family:Cinzel,serif;font-size:26px;color:#1f1f2e;letter-spacing:3px;padding:18px 0 4px}.logo div{color:var(--g)}
+.sub{text-align:center;opacity:.65;margin-bottom:14px}.card{background:var(--card);border:1px solid #f3d3e5;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 4px 18px rgba(233,30,140,.08);animation:f .4s}@keyframes f{from{opacity:0;transform:translateY(8px)}}
+button,.btn{background:linear-gradient(#f0479f,#e91e8c);color:#fff;border:0;border-radius:12px;padding:12px 14px;font-weight:700;width:100%;margin:5px 0;display:block;text-align:center;text-decoration:none;font-size:15px;transition:.2s}
+button:active,button:focus-visible,.btn:active{background:linear-gradient(#3b82f6,#2563eb)!important;color:#fff!important;border-color:#2563eb!important;transform:scale(.98)}
+button.s{width:auto;display:inline-block;padding:7px 11px;font-size:12px}button.o,.btn.o{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+input,select,textarea{width:100%;padding:10px;margin:4px 0 8px;background:#fff;color:#222;border:1px solid #e3d2dc;border-radius:10px;font-size:15px}
+.sv{display:grid;grid-template-columns:1fr 1fr;gap:5px}.sv label{font-size:12px;display:flex;gap:5px;align-items:center;background:#fdf2f8;padding:6px 7px;border-radius:8px}.sv input{width:auto;margin:0;transform:scale(.85)}.sv label:has(input:checked){background:#dbeafe;outline:1.5px solid var(--b)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.grid img,.grid video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.msg{padding:8px;border-radius:8px;margin:6px 0}.err{background:#fee2e2;color:#b91c1c}.ok{background:#dcfce7;color:#166534}.st{font-size:12px;border:1px solid var(--g);border-radius:20px;padding:2px 8px;color:var(--g)}
 .nav{display:flex;gap:6px;flex-wrap:wrap}.nav button{width:auto;flex:1}
+.rc{display:flex;gap:10px;align-items:center;border:1px solid #f3d3e5;border-radius:14px;padding:10px;margin:8px 0;flex-wrap:wrap}.rc button{width:100%}.ic{font-size:26px;width:44px;height:44px;display:grid;place-items:center;background:#fdf2f8;border-radius:12px;flex:none}.pr{color:var(--g);font-weight:700}.note{font-size:12px;opacity:.7}
 </style></head><body>
 <div class="logo">NETAM FILMS<div style="font-size:12px;letter-spacing:6px">PRODUCTION</div></div><div class="sub">Wedding Photography &amp; Cinematography</div>
 <div id="app"></div>
@@ -19,7 +22,6 @@ input,select,textarea{width:100%;padding:10px;margin:4px 0 8px;background:#1a1a1
 <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.js"></script>
 <script src="config.js"></script>
 <script>
-const SV=["Wedding Photography","Traditional Photography","Candid Photography","Traditional Video","Cinematic Wedding Video","Drone Shooting","Pre-Wedding Photoshoot","Wedding Album","Birthday Photography","Family Photography","Reels Shooting","Photo & Video Editing"];
 const EV="Wedding,Tilak,Haldi,Mehndi,Sangeet,Baraat,Jaymala,Wedding Ceremony,Vidai,Reception,Birthday,Anniversary,Engagement,Baby Shower,Naming Ceremony,Mundan,Housewarming,School/College Event,Other".split(",");
 const FOLDERS=["Haldi","Mehndi","Wedding","Reception","Pre-Wedding","Other"],STAT=["Pending","Confirmed","Completed","Cancelled"];
 const $=s=>document.querySelector(s),A=$("#app"),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -29,32 +31,32 @@ function go(h){location.hash=h}
 async function route(){const h=location.hash.slice(1),[p,a]=h.split("/");
  if(!sb||CFG.SUPABASE_URL.startsWith("YOUR"))return A.innerHTML=msg("Supabase not configured. Edit config.js.")+(p?back:"");
  ({"":home,book,admin,g:()=>gallery(a)}[p]||home)()}
-function home(){loadCL();A.innerHTML=`<div class="card"><h2>Welcome</h2><p>Capturing your precious moments with premium cinematic storytelling.</p>
-<button onclick="go('book')">📅 Wedding Booking</button><a class="btn o" href="https://wa.me/${CFG.WHATSAPP}" style="background:none;border:1px solid #d4af37;color:#d4af37">💬 WhatsApp Contact</a>
+function home(){loadCL();loadSV().then(renderRates).catch(e=>{const r=$("#rates");if(r)r.innerHTML=msg("Could not load services: "+e.message)});A.innerHTML=`<div class="card"><h2>Welcome</h2><p>Capturing your precious moments with premium cinematic storytelling.</p>
+<button onclick="go('book')">📅 Wedding Booking</button><a class="btn o" href="https://wa.me/${CFG.WHATSAPP}">💬 WhatsApp Contact</a>
 <button class="o" onclick="go('admin')">🔒 Admin Login</button></div>
 <div class="card"><h3>Client Gallery</h3><input id="cq" placeholder="Search your name" oninput="renderCL()"><div id="cl">Loading...</div></div>
-<div class="card"><h3>Our Services</h3><div class="sv">${SV.map(s=>`<label style="display:block">✦ ${s}</label>`).join("")}</div></div>`}
+<div class="card"><h3>Our Services &amp; Rates</h3><div id="rates">Loading...</div><p class="note">${NOTE}</p></div>`}
 function openG(){const m=$("#gl").value.match(/#g\/([0-9a-f-]{36})/i);m?go("g/"+m[1]):alert("Invalid link")}
-function book(){A.innerHTML=`<div class="card"><h2>Book Your Event</h2><div id="m"></div>
+async function book(){try{await loadSV()}catch(e){A.innerHTML=msg("Could not load services: "+e.message)+back;return}A.innerHTML=`<div class="card"><h2>Book Your Event</h2><div id="m"></div>
 <input id="n" placeholder="Full Name"><input id="mo" type="tel" placeholder="Mobile Number (10 digits)" maxlength="10"><input id="d" type="date"><input id="l" placeholder="Event Location">
-<select id="t">${EV.map(e=>`<option>${e}</option>`)}</select><div class="sv">${SV.map(s=>`<label><input type="checkbox" value="${s}">${s}</label>`).join("")}</div>
-<textarea id="ms" rows="3" placeholder="Additional Message" style="margin-top:8px"></textarea><button id="b" onclick="submitBook()">Submit Booking</button>${back}</div>`}
-async function submitBook(){const v=i=>$("#"+i).value.trim(),sv=[...document.querySelectorAll(".sv input:checked")].map(x=>x.value);
+<select id="t">${EV.map(e=>`<option>${e}</option>`)}</select><div class="sv">${SV.map(s=>`<label><input type="checkbox" value="${s.id}" ${SEL.has(s.id)?"checked":""} onchange="togSel(this)"><span>${esc(s.icon)} ${esc(s.name)}</span></label>`).join("")}</div><div id="sum"></div>
+<textarea id="ms" rows="3" placeholder="Additional Message" style="margin-top:8px"></textarea><button id="b" onclick="submitBook()">Submit Booking</button>${back}</div>`;sumUp()}
+async function submitBook(){const v=i=>$("#"+i).value.trim(),sv=SV.filter(s=>SEL.has(s.id)).map(s=>s.name+" ("+rate(s)+")");
  if(v("n").length<2)return $("#m").innerHTML=msg("Enter your name");if(!/^[6-9]\d{9}$/.test(v("mo")))return $("#m").innerHTML=msg("Enter valid 10-digit mobile");
  if(!v("d"))return $("#m").innerHTML=msg("Select event date");if(!sv.length)return $("#m").innerHTML=msg("Select at least one service");
  $("#b").disabled=true;$("#b").textContent="Saving...";
  const r={name:v("n"),mobile:v("mo"),event_date:v("d"),location:v("l"),event_type:v("t"),services:sv,message:v("ms")};
  const{error}=await sb.from("bookings").insert(r);if(error){$("#b").disabled=false;$("#b").textContent="Submit Booking";return $("#m").innerHTML=msg("Failed: "+error.message)}
  const w=`*NEW BOOKING*\nName: ${r.name}\nMobile: ${r.mobile}\nDate: ${r.event_date}\nLocation: ${r.location}\nEvent: ${r.event_type}\nServices: ${sv.join(", ")}\nMessage: ${r.message}`;
- A.innerHTML=`<div class="card"><h2>✅ Booking Received</h2><p>Status: <span class="st">Pending</span></p><p>Thank you ${esc(r.name)}! We will contact you soon.</p><a class="btn" target="_blank" href="https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent(w)}">Send Details on WhatsApp</a>${back}</div>`}
+ SEL.clear();A.innerHTML=`<div class="card"><h2>✅ Booking Received</h2><p>Status: <span class="st">Pending</span></p><p>Thank you ${esc(r.name)}! We will contact you soon.</p><a class="btn" target="_blank" href="https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent(w)}">Send Details on WhatsApp</a>${back}</div>`}
 async function admin(){const{data:{session}}=await sb.auth.getSession();session?adminHome("bookings"):A.innerHTML=`<div class="card"><h2>Admin Login</h2><div id="m"></div><input id="e" type="email" placeholder="Email"><input id="p" type="password" placeholder="Password"><button onclick="login()">Login</button>${back}</div>`}
 async function login(){const{error}=await sb.auth.signInWithPassword({email:$("#e").value,password:$("#p").value});error?$("#m").innerHTML=msg(error.message):admin()}
-async function adminHome(tab,q=""){A.innerHTML=`<div class="nav"><button class="s ${tab=="bookings"?"":"o"}" onclick="adminHome('bookings')">Bookings</button><button class="s ${tab=="clients"?"":"o"}" onclick="adminHome('clients')">Clients</button><button class="s o" onclick="sb.auth.signOut().then(()=>go(''))">Logout</button></div><input id="q" placeholder="Search name or mobile" value="${esc(q)}" oninput="clearTimeout(window.tq);window.tq=setTimeout(()=>adminHome('${tab}',this.value),400)"><div id="m"></div><div id="list">Loading...</div>`;
+async function adminHome(tab,q=""){A.innerHTML=`<div class="nav"><button class="s ${tab=="bookings"?"":"o"}" onclick="adminHome('bookings')">Bookings</button><button class="s ${tab=="clients"?"":"o"}" onclick="adminHome('clients')">Clients</button><button class="s ${tab=="services"?"":"o"}" onclick="adminHome('services')">Services</button><button class="s o" onclick="sb.auth.signOut().then(()=>go(''))">Logout</button></div><input id="q" placeholder="Search name or mobile" value="${esc(q)}" oninput="clearTimeout(window.tq);window.tq=setTimeout(()=>adminHome('${tab}',this.value),400)"><div id="m"></div><div id="list">Loading...</div>`;
  const f=q?`name.ilike.%${q.replace(/[,%()]/g,"")}%,mobile.ilike.%${q.replace(/[,%()]/g,"")}%`:null;
  if(tab=="bookings"){let r=sb.from("bookings").select("*").order("created_at",{ascending:false});if(f)r=r.or(f);const{data,error}=await r;
   $("#list").innerHTML=error?msg(error.message):(data.map(b=>`<div class="card"><b>${esc(b.name)}</b> · ${esc(b.mobile)}<br>📅 ${b.event_date} · ${esc(b.event_type)} · ${esc(b.location)}<br><small>${esc((b.services||[]).join(", "))}<br>${esc(b.message)}</small>
   <select onchange="setSt('${b.id}',this.value)">${STAT.map(s=>`<option ${s==b.status?"selected":""}>${s}</option>`)}</select><button class="s" onclick="mkClient('${b.id}')">Create Client</button> <button class="s o" onclick="delRow('bookings','${b.id}')">Delete</button></div>`).join("")||"No bookings")}
- else{let r=sb.from("clients").select("*").order("created_at",{ascending:false});if(f)r=r.or(f);const{data,error}=await r;
+ else if(tab=="services")return svcAdmin();else{let r=sb.from("clients").select("*").order("created_at",{ascending:false});if(f)r=r.or(f);const{data,error}=await r;
   $("#list").innerHTML=`<button onclick="clientForm()">+ New Client</button>`+(error?msg(error.message):data.map(c=>`<div class="card"><b>${esc(c.name)}</b> <span class="st">${c.client_code}</span><br>${esc(c.event_name)} · ${c.event_date||""} · ${esc(c.mobile)}<br>
   <button class="s" onclick="manage('${c.id}')">Gallery</button> <button class="s o" onclick="clientForm('${c.id}')">Edit</button> <button class="s o" onclick="delRow('clients','${c.id}')">Delete</button> <button class="s o" onclick="share('${c.gallery_token}')">Share Link</button></div>`).join(""))}}
 async function setSt(id,s){const{error}=await sb.from("bookings").update({status:s}).eq("id",id);$("#m").innerHTML=error?msg(error.message):msg("Status updated","ok")}
@@ -79,6 +81,19 @@ async function gallery(t){A.innerHTML="Loading...";const{data,error}=await sb.rp
  (fo.map(f=>`<div class="card"><h3>${esc(f)}</h3><div class="grid">${p.filter(x=>x.folder==f).map(x=>`<a href="${x.url}" download target="_blank">${x.kind=="video"?`<video src="${x.url}"></video>`:`<img loading="lazy" src="${x.url}">`}</a>`).join("")}</div></div>`).join("")||"No photos yet")+back;if(window.AUTOFIND){window.AUTOFIND=0;findMe()}}
 async function dlAll(){for(const x of window.GP){const a=document.createElement("a");a.href=x.url;a.download="";a.target="_blank";a.click();await new Promise(r=>setTimeout(r,600))}}
 
+let SV=[],SEL=new Set();
+const NOTE="Rates may vary depending on event location, duration and requirements. Please confirm the final price before booking.";
+const rate=s=>s.price?"₹"+Number(s.price).toLocaleString("en-IN")+(s.unit?" "+s.unit:""):"Contact for Price";
+async function loadSV(){const{data,error}=await sb.from("services").select("*").order("sort");if(error)throw error;SV=data||[];return SV}
+function renderRates(){const e=$("#rates");if(!e)return;e.innerHTML=SV.map(s=>`<div class="rc"><div class="ic">${esc(s.icon)}</div><div style="flex:1"><b>${esc(s.name)}</b><div class="pr">${esc(rate(s))}</div><small>${esc(s.description)}</small></div><button class="s" onclick="bookSvc('${s.id}')">Book This Service</button></div>`).join("")||"No services yet"}
+function bookSvc(id){SEL.add(id);go("book")}
+function togSel(el){el.checked?SEL.add(el.value):SEL.delete(el.value);sumUp()}
+function sumUp(){const l=SV.filter(s=>SEL.has(s.id)),e=$("#sum");if(e)e.innerHTML=l.length?`<div class="card" style="background:#fdf2f8"><b>Booking Summary</b>${l.map(s=>`<div style="display:flex;justify-content:space-between;gap:8px;margin:4px 0"><span>${esc(s.icon)} ${esc(s.name)}</span><b>${esc(rate(s))}</b></div>`).join("")}<p class="note">${NOTE}</p></div>`:""}
+async function svcAdmin(){try{await loadSV()}catch(e){$("#list").innerHTML=msg(e.message);return}
+$("#list").innerHTML=`<button onclick="svcForm()">+ Add Service</button>`+SV.map(s=>`<div class="card"><b>${esc(s.icon)} ${esc(s.name)}</b><br><span class="pr">${esc(rate(s))}</span><br><small>${esc(s.description)}</small><br><button class="s" onclick="svcForm('${s.id}')">Edit</button> <button class="s o" onclick="svcDel('${s.id}')">Delete</button></div>`).join("")}
+function svcForm(id){const s=SV.find(x=>x.id==id)||{};A.innerHTML=`<div class="card"><h2>${id?"Edit":"Add"} Service</h2><div id="m"></div><input id="sn" placeholder="Service name" value="${esc(s.name)}"><input id="si" placeholder="Icon (emoji)" value="${esc(s.icon||"📸")}"><input id="sp" type="number" min="0" placeholder="Price in ₹ (empty = Contact for Price)" value="${s.price??""}"><input id="su" placeholder="Unit, e.g. per day" value="${esc(s.unit)}"><textarea id="sd" rows="2" placeholder="Description">${esc(s.description)}</textarea><input id="so" type="number" placeholder="Order" value="${s.sort??SV.length+1}"><button onclick="svcSave('${id||""}')">Save</button><button class="o" onclick="adminHome('services')">Cancel</button></div>`}
+async function svcSave(id){const r={name:$("#sn").value.trim(),icon:$("#si").value.trim()||"📸",price:$("#sp").value===""?null:Number($("#sp").value),unit:$("#su").value.trim(),description:$("#sd").value.trim(),sort:Number($("#so").value)||0};if(!r.name)return $("#m").innerHTML=msg("Name required");const{error}=id?await sb.from("services").update(r).eq("id",id):await sb.from("services").insert(r);error?$("#m").innerHTML=msg(error.message):adminHome("services")}
+async function svcDel(id){if(!confirm("Delete service?"))return;const{error}=await sb.from("services").delete().eq("id",id);error?alert(error.message):adminHome("services")}
 let CL=[];
 async function loadCL(){const{data}=await sb.rpc("list_clients");CL=data||[];renderCL()}
 function renderCL(){const e=$("#cl");if(!e)return;const q=(($("#cq")||{}).value||"").toLowerCase();
