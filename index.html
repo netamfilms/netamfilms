@@ -19,10 +19,10 @@ input,select,textarea{width:100%;padding:10px;margin:4px 0 8px;background:#fff;c
 <div class="logo">NETAM FILMS<div style="font-size:12px;letter-spacing:6px">PRODUCTION</div></div><div class="sub">Wedding Photography &amp; Cinematography</div>
 <div style="text-align:center;font-size:12px;opacity:.75;margin:-8px 0 10px">📍 Rani Durgawati College ke pass</div>
 <div style="font-size:13px;margin:0 0 10px;line-height:1.6"><div>👤 Owner: <b>Shivratan NETAM</b></div><div>📞 Contact: <a href="tel:8817578863" style="color:inherit;font-weight:700">8817578863</a></div></div>
-<div style="text-align:left;font-size:12px;opacity:.85;margin:0 0 10px;line-height:1.6">👤 Owner: Shivratan NETAM<br>📞 Contact: <a href="tel:+918817578863" style="color:inherit">8817578863</a></div>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="config.js"></script>
 <script>
 const EV="Wedding,Tilak,Haldi,Mehndi,Sangeet,Baraat,Jaymala,Wedding Ceremony,Vidai,Reception,Birthday,Anniversary,Engagement,Baby Shower,Naming Ceremony,Mundan,Housewarming,School/College Event,Other".split(",");
@@ -121,7 +121,8 @@ const adv=()=>Math.ceil(total().sum/2);
 function payBox(r){const a=r.advance_amount,b=r.total_amount-a,f=n=>"₹"+Number(n).toLocaleString("en-IN");
 if(!a)return `<div class="msg ok">Advance (50%) will be confirmed once the final price is fixed. Balance after work is completed.</div>`;
 const on=r.payment_mode.startsWith("Online"),u=CFG.UPI_ID?`upi://pay?pa=${encodeURIComponent(CFG.UPI_ID)}&pn=${encodeURIComponent("NETAM FILMS")}&am=${a}&cu=INR&tn=${encodeURIComponent("Advance "+r.name)}`:"";
-return `<div class="card" style="background:#fdf2f8"><b>💰 Payment</b><div>Total: ${f(r.total_amount)}</div><div>Advance 50% (pay now): <b class="pr">${f(a)}</b></div><div>Balance after work: ${f(b)}</div>${on?(u?`<a class="btn" href="${u}">Pay ${f(a)} via UPI</a><p class="note">After payment, send the screenshot on WhatsApp to confirm.</p>`:`<p class="note">Online payment details will be shared on WhatsApp.</p>`):`<p class="note">Please pay the advance at our shop (Rani Durgawati College ke pass) to confirm your booking.</p>`}</div>`}
+if(on&&u)setTimeout(()=>{const q=$("#qr");if(q&&window.QRCode)new QRCode(q,{text:u,width:180,height:180})},80);
+return `<div class="card" style="background:#fdf2f8"><b>💰 Payment</b><div>Total: ${f(r.total_amount)}</div><div>Advance 50% (pay now): <b class="pr">${f(a)}</b></div><div>Balance after work: ${f(b)}</div>${on?(u?`<a class="btn" href="${u}">💳 Pay ${f(a)} via UPI</a><p class="note" style="text-align:center">or scan this QR with any UPI app<br>UPI ID: <b>${esc(CFG.UPI_ID)}</b></p><div id="qr" style="display:flex;justify-content:center;margin:8px 0"></div><a class="btn o" target="_blank" href="https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent("Advance payment done for "+r.name+" "+r.mobile+". Amount: "+f(a))}">📸 Send Payment Screenshot on WhatsApp</a><p class="note">Booking is confirmed after the advance payment is received.</p>`:`<p class="note">Online payment details will be shared on WhatsApp.</p>`):`<p class="note">Please pay the advance at our shop (Rani Durgawati College ke pass) to confirm your booking.</p>`}</div>`}
 async function setPaid(id,v){const{error}=await sb.from("bookings").update({advance_paid:v}).eq("id",id);$("#m").innerHTML=error?msg(error.message):msg("Payment updated","ok")}
 let CL=[];
 async function loadCL(){const{data}=await sb.rpc("list_clients");CL=data||[];renderCL()}
