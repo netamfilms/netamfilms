@@ -33,11 +33,11 @@ const msg=(t,k="err")=>`<div class="msg ${k}">${esc(t)}</div>`,back=`<button cla
 function go(h){location.hash=h}
 async function route(){const h=location.hash.slice(1),[p,a]=h.split("/");
  if(!sb||CFG.SUPABASE_URL.startsWith("YOUR"))return A.innerHTML=msg("Supabase not configured. Edit config.js.")+(p?back:"");
- ({"":home,book,frames,admin,g:()=>gallery(a)}[p]||home)()}
-function home(){loadCL();loadSV().then(renderRates).catch(e=>{const r=$("#rates");if(r)r.innerHTML=msg("Could not load services: "+e.message)});A.innerHTML=`<div class="card"><h2>Welcome</h2><p>Capturing your precious moments with premium cinematic storytelling.</p>
-<button onclick="if(FRM){SEL.clear();QTY={}}FRM=0;go('book')">📅 Wedding Booking</button><button onclick="go('frames')">🖼️ Photo Frames</button><a class="btn o" href="https://wa.me/${CFG.WHATSAPP}">💬 WhatsApp Contact</a>
+ ({"":home,book,frames,clients:clientsPage,admin,g:()=>gallery(a)}[p]||home)()}
+function home(){loadSV().then(renderRates).catch(e=>{const r=$("#rates");if(r)r.innerHTML=msg("Could not load services: "+e.message)});A.innerHTML=`<div class="card"><h2>Welcome</h2><p>Capturing your precious moments with premium cinematic storytelling.</p>
+<button onclick="if(FRM){SEL.clear();QTY={}}FRM=0;go('book')">📅 Wedding Booking</button><button onclick="go('frames')">🖼️ Photo Frames</button><button onclick="go('clients')">📁 Photo &amp; Video Drive Link</button><a class="btn o" href="https://wa.me/${CFG.WHATSAPP}">💬 WhatsApp Contact</a>
 <button class="o" onclick="go('admin')">🔒 Admin Login</button></div>
-<div class="card"><h3>Client Gallery</h3><input id="cq" placeholder="Search your name" oninput="renderCL()"><div id="cl">Loading...</div></div>
+
 <div class="card"><h3>Our Services &amp; Rates</h3><div id="rates">Loading...</div><p class="note">${NOTE}</p></div>`}
 function openG(){const m=$("#gl").value.match(/#g\/([0-9a-f-]{36})/i);m?go("g/"+m[1]):alert("Invalid link")}
 async function book(){try{await Promise.all([loadSV(),loadFR().catch(()=>{FR=[]})])}catch(e){A.innerHTML=msg("Could not load services: "+e.message)+back;return}A.innerHTML=`<div class="card"><h2>${FRM?"Book Photo Frame":"Book Your Event"}</h2><div id="m"></div>
@@ -121,6 +121,7 @@ const on=r.payment_mode.startsWith("Online"),u=CFG.UPI_ID?`upi://pay?pa=${encode
 if(on&&u)setTimeout(()=>{const q=$("#qr");if(q&&window.QRCode)new QRCode(q,{text:u,width:180,height:180})},80);
 return `<div class="card" style="background:#fdf2f8"><b>💰 Payment</b><div>Total: ${f(r.total_amount)}</div><div>Advance 50% (pay now): <b class="pr">${f(a)}</b></div><div>Balance after work: ${f(b)}</div>${on?(u?`<a class="btn" href="${u}">💳 Pay ${f(a)} via UPI</a><p class="note" style="text-align:center">or scan this QR with any UPI app<br>UPI ID: <b>${esc(CFG.UPI_ID)}</b></p><div id="qr" style="display:flex;justify-content:center;margin:8px 0"></div><a class="btn o" target="_blank" href="https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent("Advance payment done for "+r.name+" "+r.mobile+". Amount: "+f(a))}">📸 Send Payment Screenshot on WhatsApp</a><p class="note">Booking is confirmed after the advance payment is received.</p>`:`<p class="note">Online payment details will be shared on WhatsApp.</p>`):`<p class="note">Please pay the advance at our shop (Rani Durgawati College ke pass) to confirm your booking.</p>`}</div>`}
 async function setPaid(id,v){const{error}=await sb.from("bookings").update({advance_paid:v}).eq("id",id);$("#m").innerHTML=error?msg(error.message):msg("Payment updated","ok")}
+function clientsPage(){A.innerHTML=`<div class="card"><h2>Photo And Video Drive Link</h2><input id="cq" placeholder="Search your name" oninput="renderCL()"><div id="cl">Loading...</div></div>${back}`;loadCL()}
 let CL=[];
 async function loadCL(){const{data}=await sb.rpc("list_clients");CL=data||[];renderCL()}
 function renderCL(){const e=$("#cl");if(!e)return;const q=(($("#cq")||{}).value||"").toLowerCase();
