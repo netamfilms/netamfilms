@@ -1,1 +1,1 @@
-window.CFG={SUPABASE_URL:"YOUR_SUPABASE_URL",SUPABASE_ANON_KEY:"YOUR_ANON_KEY",WHATSAPP:"918817578863"};
+window.CFG={SUPABASE_URL:"https://supabase.com/dashboard/project/wqrsvjtwdibnbkmiyfey/integrations/vault/overview?showConnect=true",SUPABASE_ANON_KEY:"sb_publishable_2Nr3Ms0r5PxMMTrMGBZH2A_MXyQaA25",WHATSAPP:"918817578863"};
