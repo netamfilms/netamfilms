@@ -29,10 +29,10 @@ function go(h){location.hash=h}
 async function route(){const h=location.hash.slice(1),[p,a]=h.split("/");
  if(!sb||CFG.SUPABASE_URL.startsWith("YOUR"))return A.innerHTML=msg("Supabase not configured. Edit config.js.")+(p?back:"");
  ({"":home,book,admin,g:()=>gallery(a)}[p]||home)()}
-function home(){A.innerHTML=`<div class="card"><h2>Welcome</h2><p>Capturing your precious moments with premium cinematic storytelling.</p>
+function home(){loadCL();A.innerHTML=`<div class="card"><h2>Welcome</h2><p>Capturing your precious moments with premium cinematic storytelling.</p>
 <button onclick="go('book')">📅 Wedding Booking</button><a class="btn o" href="https://wa.me/${CFG.WHATSAPP}" style="background:none;border:1px solid #d4af37;color:#d4af37">💬 WhatsApp Contact</a>
 <button class="o" onclick="go('admin')">🔒 Admin Login</button></div>
-<div class="card"><h3>Client Gallery</h3><p style="font-size:13px">Open the gallery link shared by us, or enter your Client ID/link below.</p><input id="gl" placeholder="Paste gallery link"><button class="o" onclick="openG()">Open Gallery</button></div>
+<div class="card"><h3>Client Gallery</h3><input id="cq" placeholder="Search your name" oninput="renderCL()"><div id="cl">Loading...</div></div>
 <div class="card"><h3>Our Services</h3><div class="sv">${SV.map(s=>`<label style="display:block">✦ ${s}</label>`).join("")}</div></div>`}
 function openG(){const m=$("#gl").value.match(/#g\/([0-9a-f-]{36})/i);m?go("g/"+m[1]):alert("Invalid link")}
 function book(){A.innerHTML=`<div class="card"><h2>Book Your Event</h2><div id="m"></div>
@@ -61,8 +61,8 @@ async function setSt(id,s){const{error}=await sb.from("bookings").update({status
 async function delRow(t,id){if(!confirm("Delete?"))return;const{error}=await sb.from(t).delete().eq("id",id);error?$("#m").innerHTML=msg(error.message):adminHome(t)}
 async function mkClient(id){const{data:b}=await sb.from("bookings").select("*").eq("id",id).single();const{error}=await sb.from("clients").insert({name:b.name,mobile:b.mobile,event_name:b.event_type,event_date:b.event_date});error?$("#m").innerHTML=msg(error.message):adminHome("clients")}
 async function clientForm(id){let c={};if(id)c=(await sb.from("clients").select("*").eq("id",id).single()).data;
- A.innerHTML=`<div class="card"><h2>${id?"Edit":"New"} Client</h2><div id="m"></div><input id="n" placeholder="Client Name" value="${esc(c.name)}"><input id="mo" placeholder="Mobile" value="${esc(c.mobile)}"><input id="en" placeholder="Event Name" value="${esc(c.event_name)}"><input id="d" type="date" value="${c.event_date||""}"><button onclick="saveClient('${id||""}')">Save</button><button class="o" onclick="adminHome('clients')">Cancel</button></div>`}
-async function saveClient(id){const r={name:$("#n").value.trim(),mobile:$("#mo").value.trim(),event_name:$("#en").value.trim(),event_date:$("#d").value||null};if(!r.name)return $("#m").innerHTML=msg("Name required");
+ A.innerHTML=`<div class="card"><h2>${id?"Edit":"New"} Client</h2><div id="m"></div><input id="n" placeholder="Client Name" value="${esc(c.name)}"><input id="mo" placeholder="Mobile" value="${esc(c.mobile)}"><input id="en" placeholder="Event Name" value="${esc(c.event_name)}"><input id="d" type="date" value="${c.event_date||""}"><input id="dl" placeholder="Google Drive link (optional)" value="${esc(c.drive_link)}"><button onclick="saveClient('${id||""}')">Save</button><button class="o" onclick="adminHome('clients')">Cancel</button></div>`}
+async function saveClient(id){const r={name:$("#n").value.trim(),mobile:$("#mo").value.trim(),event_name:$("#en").value.trim(),event_date:$("#d").value||null,drive_link:$("#dl").value.trim()||null};if(!r.name)return $("#m").innerHTML=msg("Name required");if(r.drive_link&&!/^https:\/\//.test(r.drive_link))return $("#m").innerHTML=msg("Drive link must start with https://");
  const{error}=id?await sb.from("clients").update(r).eq("id",id):await sb.from("clients").insert(r);error?$("#m").innerHTML=msg(error.message):adminHome("clients")}
 function share(t){const u=location.origin+"/#g/"+t;navigator.share?navigator.share({title:"Your Gallery",url:u}):prompt("Gallery link",u)}
 async function manage(id){const{data:c}=await sb.from("clients").select("*").eq("id",id).single(),{data:p}=await sb.from("photos").select("*").eq("client_id",id).order("created_at");
@@ -76,9 +76,14 @@ async function delPhoto(pid,path,cid){if(!confirm("Delete?"))return;await sb.sto
 async function gallery(t){A.innerHTML="Loading...";const{data,error}=await sb.rpc("get_gallery",{t});if(error||!data){A.innerHTML=msg("Gallery not found")+back;return}
  const{client:c,photos:p}=data,fo=[...new Set(p.map(x=>x.folder))];window.GP=p;
  A.innerHTML=`<div class="card"><h2>${esc(c.name)}</h2><small>${esc(c.event_name)} · ${c.event_date||""}</small><button onclick="dlAll()">⬇ Download All</button><button class="o" onclick="navigator.share?navigator.share({url:location.href}):prompt('Link',location.href)">Share Gallery</button><button onclick="findMe()">🔍 Find My Photos</button></div>`+
- (fo.map(f=>`<div class="card"><h3>${esc(f)}</h3><div class="grid">${p.filter(x=>x.folder==f).map(x=>`<a href="${x.url}" download target="_blank">${x.kind=="video"?`<video src="${x.url}"></video>`:`<img loading="lazy" src="${x.url}">`}</a>`).join("")}</div></div>`).join("")||"No photos yet")+back}
+ (fo.map(f=>`<div class="card"><h3>${esc(f)}</h3><div class="grid">${p.filter(x=>x.folder==f).map(x=>`<a href="${x.url}" download target="_blank">${x.kind=="video"?`<video src="${x.url}"></video>`:`<img loading="lazy" src="${x.url}">`}</a>`).join("")}</div></div>`).join("")||"No photos yet")+back;if(window.AUTOFIND){window.AUTOFIND=0;findMe()}}
 async function dlAll(){for(const x of window.GP){const a=document.createElement("a");a.href=x.url;a.download="";a.target="_blank";a.click();await new Promise(r=>setTimeout(r,600))}}
 
+let CL=[];
+async function loadCL(){const{data}=await sb.rpc("list_clients");CL=data||[];renderCL()}
+function renderCL(){const e=$("#cl");if(!e)return;const q=(($("#cq")||{}).value||"").toLowerCase();
+e.innerHTML=CL.map((c,i)=>[c,i]).filter(x=>x[0].name.toLowerCase().includes(q)).map(([c,i])=>`<div class="card" style="margin:6px 0"><div style="cursor:pointer" onclick="openC(${i})"><b>${esc(c.name)}</b><br><small>${esc(c.event_name)} · ${c.event_date||""}</small></div><button class="s o" style="margin-top:6px" onclick="window.AUTOFIND=1;go('g/${c.token}')">🔍 Find My Photos</button></div>`).join("")||"No clients found"}
+function openC(i){const c=CL[i];/^https:\/\//.test(c.drive_link||"")?window.open(c.drive_link,"_blank","noopener"):go("g/"+c.token)}
 let FM=0;
 function findMe(){const o=$("#fm");if(o)o.remove();const d=document.createElement("div");d.className="card";d.id="fm";
 d.innerHTML=`<h3>Find My Photos</h3><div id="fmm"></div><label style="display:flex;gap:8px;font-size:13px;margin:6px 0"><input type="checkbox" id="cs" style="width:auto;margin:0"> I agree to process my selfie's face on my phone to find my photos. The selfie is not uploaded or saved.</label><input id="sf" type="file" accept="image/*" capture="user"><button onclick="runFind()">Search My Photos</button><div id="fr" class="grid"></div>`;
