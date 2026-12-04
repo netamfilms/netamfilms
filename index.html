@@ -22,6 +22,10 @@ input,select,textarea{width:100%;padding:11px;margin:4px 0 8px;background:#fff;c
 .g2,.acts{display:grid;gap:12px;grid-template-columns:1fr}.g2>button,.g2>.msg,.g2>p{grid-column:1/-1}.g2>.card{margin:0}.acts>*{margin:0}
 @media(min-width:768px){body{padding:28px 36px}.logo{font-size:40px}.logo div{font-size:14px}.lg{width:124px;height:124px}.g2,.acts{grid-template-columns:repeat(2,1fr)}.card{padding:22px}.card:hover,.rc:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(233,30,140,.16)}.sv{grid-template-columns:repeat(3,1fr)}h2{font-size:28px}}
 @media(min-width:1100px){.g2{grid-template-columns:repeat(3,1fr)}.acts{grid-template-columns:repeat(3,1fr)}}
+.hg{display:block}
+@media(min-width:768px){body{max-width:none;padding:28px 4vw}}
+@media(min-width:900px){.hg{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:28px;align-items:start}.hg>.card{margin:0}.hg>.card:first-child{position:sticky;top:20px}.hg .acts{grid-template-columns:1fr}.hg #rates{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1500px){.hg #rates{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
 <div style="text-align:center;padding-top:10px"><img src="icon-192.png" alt="NETAM FILMS PRODUCTION" class="lg"></div>
 <div class="logo">NETAM FILMS<div style="font-size:12px;letter-spacing:6px">PRODUCTION</div></div><div class="sub">Wedding Photography &amp; Cinematography</div>
@@ -42,11 +46,11 @@ function go(h){location.hash=h}
 async function route(){const h=location.hash.slice(1),[p,a]=h.split("/");
  if(!sb||CFG.SUPABASE_URL.startsWith("YOUR"))return A.innerHTML=msg("Supabase not configured. Edit config.js.")+(p?back:"");
  ({"":home,book,frames,clients:clientsPage,admin,g:()=>gallery(a)}[p]||home)()}
-function home(){loadSV().then(renderRates).catch(e=>{const r=$("#rates");if(r)r.innerHTML=msg("Could not load services: "+e.message)});A.innerHTML=`<div class="card"><h2>Welcome</h2><p>Capturing your precious moments with premium cinematic storytelling.</p>
+function home(){loadSV().then(renderRates).catch(e=>{const r=$("#rates");if(r)r.innerHTML=msg("Could not load services: "+e.message)});A.innerHTML=`<div class="hg"><div class="card"><h2>Welcome</h2><p>Capturing your precious moments with premium cinematic storytelling.</p>
 <div class="acts"><button onclick="if(FRM){SEL.clear();QTY={}}FRM=0;go('book')">📅 Wedding Booking</button><button onclick="go('frames')">🖼️ Photo Frames</button><button onclick="go('clients')">📁 Photo &amp; Video Drive Link</button><a class="btn o" href="https://wa.me/${CFG.WHATSAPP}">💬 WhatsApp Contact</a>
 <button class="o" onclick="go('admin')">🔒 Admin Login</button></div></div>
 
-<div class="card"><h3>Our Services &amp; Rates</h3><div id="rates" class="g2">Loading...</div><p class="note">${NOTE}</p></div>`}
+<div class="card"><h3>Our Services &amp; Rates</h3><div id="rates" class="g2">Loading...</div><p class="note">${NOTE}</p></div></div>`}
 function openG(){const m=$("#gl").value.match(/#g\/([0-9a-f-]{36})/i);m?go("g/"+m[1]):alert("Invalid link")}
 async function book(){try{await Promise.all([loadSV(),loadFR().catch(()=>{FR=[]})])}catch(e){A.innerHTML=msg("Could not load services: "+e.message)+back;return}A.innerHTML=`<div class="card"><h2>${FRM?"Book Photo Frame":"Book Your Event"}</h2><div id="m"></div>
 <input id="n" placeholder="Full Name"><input id="mo" type="tel" placeholder="Mobile Number (10 digits)" maxlength="10"><small>📅 ${FRM?"Select Required Date":"Select Event Date"}</small><input id="d" type="date" min="${new Date().toISOString().slice(0,10)}"><input id="l" placeholder="${FRM?"Delivery Address":"Event Location"}">
